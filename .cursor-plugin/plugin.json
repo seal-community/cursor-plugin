@@ -1,0 +1,23 @@
+{
+  "name": "seal-security",
+  "displayName": "Seal Security",
+  "version": "1.0.0",
+  "description": "Find backported security fixes for the open-source package versions you already use, without major-version upgrades. Check your lockfile for CVEs and sealed versions without signing in; sign in to Seal to request fixes and manage remediation across your projects.",
+  "author": {
+    "name": "Seal Security"
+  },
+  "homepage": "https://www.seal.security",
+  "repository": "https://github.com/seal-community/cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "vulnerabilities",
+    "cve",
+    "dependencies",
+    "remediation",
+    "sca",
+    "patch",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg"
+}
