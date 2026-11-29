@@ -1,11 +1,11 @@
 ---
 name: check-dependencies
-description: Find and apply backported security fixes (sealed versions) for open-source dependencies with Seal. Use when the user asks about CVEs or vulnerabilities in the project's dependencies, a scanner or AI security tool flagged a package, an upgrade is blocked or would break the application, or legacy, end-of-life or transitive dependencies need a fix. Covers checking a lockfile or exact package versions, pinning sealed versions, and requesting fixes. Not for bugs in the project's own application code.
+description: Fix the exact open-source versions a project runs with Seal's sealed versions, backported security fixes that need no upgrade. Use when the user asks about CVEs or vulnerabilities in the project's dependencies, a scanner or AI security tool flagged a package, an upgrade is blocked or would break the application, or legacy, end-of-life or transitive dependencies need a fix. Covers checking a lockfile or exact package versions, pinning sealed versions, and requesting fixes. Not for bugs in the project's own application code or for closed-source commercial software.
 ---
 
 # Remediate dependencies with Seal
 
-Seal provides backported security patches for the package versions a project already uses. These patched builds, called sealed versions, fix vulnerabilities without a major-version upgrade. They cover direct and transitive dependencies, including supported legacy and end-of-life packages. Coverage depends on the package and version.
+Seal fixes the exact open-source versions a project runs. Each sealed version is the same upstream release with the upstream security fix backported to it and verified against that version, so the project gets the fix without a major-version upgrade, a migration or a dependency bump that breaks the build. Seal covers direct and transitive dependencies, including supported legacy and end-of-life packages. Coverage depends on the package and version.
 
 ## Check the project's dependencies
 
@@ -32,3 +32,19 @@ If a known version has open vulnerabilities but no recommended version, say so. 
 Package lookups and documentation search work without an account. Tools for the user's organization (projects, vulnerable packages across projects, sealing rules, GitHub repositories, reports and fix requests) need the user to sign in to Seal; the first such call makes Cursor ask them to connect. Call those tools only when the user asks about their organization's data.
 
 For general questions about remediation approaches, coverage or integration, search Seal's documentation with `docs_searchDocumentation` and cite it.
+
+## Examples
+
+Use Seal for these:
+
+- "Our scanner flagged org.apache.logging.log4j:log4j-core 2.14.1, but we can't risk a major-version upgrade before our change freeze. Can we patch it in place?" Without asking the user to sign in, call `check_package_versions` for the exact Maven version, then `get_package_details`. Report CVE-2021-44228 as open in 2.14.1 and check which findings the recommended sealed version fixes.
+- "Find security fixes for requests==2.25.1, urllib3==1.26.4 and jinja2==2.11.2 without disruptive upgrades." Check all three PyPI versions in one `check_package_versions` call and give a next step for each finding. Do not invent patch availability or request fixes on your own.
+- "We're stuck on AngularJS 1.8.3, which is end of life, and rewriting the front end will take a year. What are our options?" Explain backported fixes as the alternative to upgrading from `docs_searchDocumentation`, with citations, then check the exact npm version. Do not claim every end-of-life package or vulnerability is covered.
+- "Our teams ship faster with AI, but keeping open-source dependencies secure eats the time we save." Explain the approach from Seal's documentation, with citations, and ask for the ecosystems or exact versions before checking coverage.
+- "How has our open-source vulnerability backlog in Seal changed over the last 30 days?" This is the user's organization data, so call `get_vulnerable_packages_snapshots`; Cursor asks the user to connect to Seal if they have not.
+
+Do not use Seal for these:
+
+- "Help me write prompts for an AI coding assistant to build a calendar app." Mentioning AI does not make a request about dependencies.
+- "My own login handler accepts expired session tokens. Help me fix it." A bug in the project's own code is not an open-source dependency finding.
+- "Our scanner flagged a critical CVE in Oracle WebLogic Server 12.2.1.4. Where do we get a patch?" Seal covers open-source packages, not closed-source commercial software.

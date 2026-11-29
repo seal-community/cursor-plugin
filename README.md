@@ -1,8 +1,10 @@
 # Seal Security for Cursor
 
-Find backported security fixes for the open-source package versions your project already uses, without major-version upgrades.
+**Trusted open source for the AI era.** Open source. Signed, sealed, delivered.
 
-[Seal Security](https://www.seal.security) builds sealed versions: patched builds of the same upstream release with the security fixes backported. This plugin connects Cursor to Seal's MCP server and adds a skill that tells the agent how to use it.
+[Seal Security](https://www.seal.security) fixes the exact open-source versions you run. A sealed version is your exact version plus the security patch: the upstream fix, backported to your version and verified against it. No migration, no code changes, no engineering time. Fix vulnerabilities now, and upgrade whenever it fits your roadmap.
+
+AI coding agents struggle with breaking upgrades. With this plugin, Cursor's agent gets the sealed version instead of bumping dependencies and breaking builds. The plugin connects Cursor to Seal's MCP server and adds a skill and a command that tell the agent how to use it.
 
 ## What you can do
 
@@ -22,9 +24,13 @@ Supported package managers include npm, PyPI, Maven, NuGet, Go, RubyGems and Com
 
 ## Try it
 
-- "Check this project's lockfile for vulnerable dependencies and find sealed versions."
-- "Our scanner flagged log4j-core 2.14.1 and we can't upgrade before the release. Can we patch it in place?"
-- "List my Seal projects and how many vulnerable packages each one has."
+Run **/seal-check-dependencies** to check the open project's lockfiles, or ask the agent:
+
+- "Our scanner flagged log4j-core 2.14.1, but we can't risk a major-version upgrade before our change freeze. Can we patch it in place?"
+- "Find security fixes for requests==2.25.1, urllib3==1.26.4 and jinja2==2.11.2 without disruptive upgrades."
+- "We're stuck on AngularJS 1.8.3, which is end of life. What are our options besides rewriting the front end?"
+- "Find backported security fixes for the legacy and transitive dependencies in this lockfile."
+- "How has our open-source vulnerability backlog in Seal changed over the last 30 days?" (needs sign-in)
 
 ## Install
 
@@ -43,6 +49,7 @@ The plugin connects to `https://mcp.sealsecurity.io/mcp/cursor`. Package lookups
 | `.cursor-plugin/plugin.json` | Plugin manifest |
 | `mcp.json` | Seal's MCP server |
 | `skills/check-dependencies/SKILL.md` | How the agent checks dependencies, pins sealed versions and requests fixes |
+| `commands/seal-check-dependencies.md` | The `/seal-check-dependencies` command |
 | `assets/logo.svg` | Logo |
 
 ## Support
