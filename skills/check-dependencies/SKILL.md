@@ -19,7 +19,7 @@ Seal fixes the exact open-source versions a project runs. Each sealed version is
 
 Only edit dependency files when the user asks you to.
 
-1. Read Seal's editing page for the package manager with `docs_getPage`, starting from https://docs.sealsecurity.io/using-platform/working-with-seal-apps/artifact-server, and follow it. Installing sealed versions needs the project to resolve packages from Seal's artifact server.
+1. Installing sealed versions needs the project to resolve packages from Seal's artifact server, and the setup differs per package manager. Point the user to Seal's setup guide for their package manager, linked from https://docs.sealsecurity.io/using-platform/working-with-seal-apps/artifact-server, and ask before changing any package manager configuration.
 2. Pin the exact sealed version Seal recommends. Sealed version strings do not sort like ordinary releases, so a version range may not select them.
 3. Keep the existing lockfile. Do not delete it to force dependencies to resolve again; update it with the package manager.
 

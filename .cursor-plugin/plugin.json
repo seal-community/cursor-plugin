@@ -1,7 +1,7 @@
 {
   "name": "seal-security",
   "displayName": "Seal Security",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Trusted open source for the AI era. Fix the exact versions you run: Seal backports each upstream security fix to your version and verifies it, so your agent pins a sealed version instead of bumping dependencies and breaking builds. Check your lockfile for CVEs and sealed versions without signing in; sign in to Seal to request fixes and manage remediation across your projects.",
   "author": {
     "name": "Seal Security"
